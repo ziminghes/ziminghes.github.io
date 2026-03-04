@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neo | 赛博朋克个人主页</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberCyan: '#00f0ff',
+            cyberMagenta: '#ff00a0',
+            cyberPurple: '#7700ff',
+            cyberBg: '#050210',
+          },
+          fontFamily: {
+            cyber: ['Orbitron','sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow-cyan { text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff70; }
+      .text-shadow-magenta { text-shadow: 0 0 10px #ff00a0, 0 0 20px #ff00a070; }
+      .glow-cyan { box-shadow: 0 0 15px #00f0ff, 0 0 30px #00f0ff50; }
+      .glow-magenta { box-shadow: 0 0 15px #ff00a0, 0 0 30px #ff00a050; }
+      .bg-grid {
+        background-image:
+          linear-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { background: linear-gradient(135deg, #0c0c0c 30%, #1a1a2e 100%); color: #fff; overflow-x: hidden; }
+    .neon-line { height: 3px; background: linear-gradient(90deg, #00f0ff, #ff00a0, #7700ff); box-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00a0; }
+    .header { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; text-align: center; position: relative; }
+    .avatar-box { width: 200px; height: 200px; border-radius: 50%; border: 4px solid #00f0ff; box-shadow: 0 0 20px #00f0ff, 0 0 40px #ff00a0; overflow: hidden; margin-bottom: 30px; animation: glow 3s infinite alternate; }
+    @keyframes glow { from { box-shadow: 0 0 15px #00f0ff, 0 0 30px #ff00a0; } to { box-shadow: 0 0 30px #00f0ff, 0 0 60px #ff00a0; } }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+    .name { font-size: 48px; font-weight: bold; color: #00f0ff; text-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00a0; margin-bottom: 10px; }
+    .tag { font-size: 20px; color: #ccc; margin-bottom: 40px; letter-spacing: 2px; }
+    .about { max-width: 900px; font-size: 17px; line-height: 1.8; color: #e0e0e0; margin-bottom: 50px; text-align: center; }
+    .section { max-width: 1000px; margin: 80px auto; padding: 0 20px; }
+    .section-title { font-size: 30px; color: #ff00a0; text-align: center; margin-bottom: 40px; text-shadow: 0 0 10px #ff00a0; }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 60px; }
+    .photo-card { height: 320px; border-radius: 10px; overflow: hidden; border: 2px solid #00f0ff; box-shadow: 0 0 10px #00f0ff; }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
+    .photo-card img:hover { transform: scale(1.08); }
+    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 60px; }
+    .skill-item { padding: 12px 25px; background: rgba(255,255,255,0.05); border: 1px solid #00f0ff; border-radius: 50px; color: #00f0ff; font-size: 16px; box-shadow: 0 0 8px #00f0ff; }
+    .text { max-width: 900px; margin: 0 auto; font-size: 16px; color: #e0e0e0; line-height: 1.9; }
+    .social { display: flex; justify-content: center; gap: 30px; margin-top: 40px; }
+    .social a { color: #fff; font-size: 20px; text-decoration: none; padding: 10px 15px; border: 1px solid #ff00a0; border-radius: 8px; transition: 0.3s; }
+    .social a:hover { background: #ff00a0; box-shadow: 0 0 15px #ff00a0; }
+    .footer { padding: 40px; text-align: center; color: #666; font-size: 14px; }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22><text y=%22160%22 x=%2240%22 font-size=%22160%22>🧬</text></svg>">
+  <meta name="description" content="CYBERPUNK · 个人主页 · 何子明 · AI 训练师计划 · 思考与实践">
+</head>
+<body>
+  <div id="cursor-glow" class="fixed w-40 h-40 rounded-full" style="background: rgba(0,240,255,.18); filter: blur(30px); pointer-events:none; z-index:50;"></div>
+  <div class="fixed top-6 right-6 z-50 flex items-center gap-3" style="font-family: Orbitron, sans-serif;">
+    <span style="color:#00f0ff;font-size:12px">BGM</span>
+    <button id="audio-toggle" class="w-10 h-10 rounded-full" style="background:#050210;border:1px solid #00f0ff;color:#00f0ff;box-shadow:0 0 12px #00f0ff;display:flex;align-items:center;justify-content:center">
+      <i class="fa fa-volume-up"></i>
+    </button>
+  </div>
+  <audio id="bg-music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/08/audio_2994086989.mp3?filename=cyberpunk-120881.mp3" type="audio/mpeg">
+  </audio>
+  <nav class="fixed top-0 left-0 w-full" style="backdrop-filter:saturate(140%) blur(6px);background:rgba(5,2,16,.8);border-bottom:1px solid rgba(0,240,255,.3);z-index:40">
+    <div class="container" style="max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+      <a href="#" style="color:#00f0ff;font-weight:700;font-size:18px;text-shadow:0 0 10px #00f0ff">NEO</a>
+      <div style="display:flex;gap:20px">
+        <a href="#about" style="color:#e0e0e0">关于我</a>
+        <a href="#skills" style="color:#e0e0e0">技能爱好</a>
+        <a href="#assistant" style="color:#e0e0e0">AI 助手</a>
+        <a href="#contact" style="color:#e0e0e0">联系我</a>
+      </div>
+    </div>
+  </nav>
+  <div class="neon-line"></div>
+  <div class="header bg-grid" id="hero">
+    <div class="avatar-box">
+      <img id="avatar-img" src="./avatar.jpg" alt="头像" loading="eager" style="object-position:center 30%">
+    </div>
+    <div style="margin-top:10px">
+      <button id="avatar-change-btn" class="w-28 h-10" style="background:#050210;border:1px solid #00f0ff;color:#00f0ff;border-radius:8px;box-shadow:0 0 10px #00f0ff">更换头像</button>
+      <input id="avatar-input" type="file" accept="image/*" style="display:none">
+    </div>
+    <div class="name font-cyber text-shadow-cyan">何子明</div>
+    <div class="tag">CYBERPUNK · 风格创作者 · AI 训练师计划</div>
+    <div class="about">
+      你好！我喜欢摄影、设计与 AI 创作，也热爱记录生活里每一个炫酷瞬间。目标是成为一名 AI 训练师，进入 AI 行业，通过不断学习与实践去见证这个时代的浩瀚。关注哲学与人生问题，擅长贴膜工艺，重视耐心与细节；有从头再来的勇气，正在持续打磨实力。
+    </div>
+  </div>
+  
+  <div class="section" id="skills">
+    <div class="section-title">我的技能 / 爱好</div>
+    <div class="skills">
+      <div class="skill-item">拍照</div>
+      <div class="skill-item">设计</div>
+      <div class="skill-item">AI 创作</div>
+      <div class="skill-item">短视频</div>
+      <div class="skill-item">贴膜工艺</div>
+      <div class="skill-item">AI 训练师计划</div>
+      <div class="skill-item">哲学思考</div>
+    </div>
+  </div>
+  <div class="section" id="about">
+    <div class="section-title">我的随笔</div>
+    <div class="text">
+      <strong>关于谋士</strong><br><br>
+      把自己定位成谋士，首先要面对一个问题：如何让别人采纳你的建议？我认为关键有两点：一是建议本身有用，能落地；二是有兜底的能力，出了问题能收拾局面。想让别人信服，就得拿出实实在在的作为。重要的不是你想要什么，而是你能带来什么——短期长期、有形无形，都得考虑进去。同时不能闭门造车，要多方请教，听听那些更有见识的人的看法，然后再去做。<br><br>
+      这是我思想上的转变。以前总觉得自己想出的点子不错，没人投资是别人不识货。后来才明白，自以为完美的计划，往往经不起推敲，需要让市场和更有经验的人来检验。而且理论终究是理论，真要落地，会遇到人力物力等各种现实限制，只会更困难，不会更简单。<br><br>
+      突然理解了那句话：小马拉大车，猛火烧空锅。看起来很厉害，但终究成不了事。什么道理都懂，却过不好这一生。为什么？因为没有经过实践，就想直接达到完美。没动手做过，没验证过，就把理论奉为真理——说到底，就是一个字：懒。很多人想要的不过是一种思想上的安慰，而不是真正的结果。<br><br>
+      而对真正美好生活的追求，必须靠双手去创造。不能自欺欺人，不能坐井观天。那种没有内容填充的人生，经不起追问，经不起考验，也经不起自己真正的认同。<br><br>
+      那怎么办？只有真正去做了才会知道。有想法很正常，但人生有限，要边做边想，不能一直空想。这就是人生的无奈，但无奈也是人生的一部分。精彩的人生，大抵都有着丰富的经历——需要自己的认同，也需要外界的认同。还是那句话：知道自己想要什么，同时在路上慢慢探寻，而不是在空想。加油。
+    </div>
+  </div>
+  <div class="section" id="timeline">
+    <div class="section-title">成长日志</div>
+    <div class="text">
+      2026-03 · 上线个人主页 v1（完成基础结构与样式）<br>
+      2026-03 · 制定 AI 训练师路线（明确学习与实践步骤）<br>
+      2026-03 · 写作“关于谋士”（梳理建议落地与实践验证的观念）
+    </div>
+  </div>
+  <div class="section" id="goals">
+    <div class="section-title">目标与计划</div>
+    <div class="text">
+      成为 AI 训练师（进入行业，建立学习与实践体系）<br>
+      每周写一篇随笔（记录思考与行动，形成自我认同）<br>
+      完善三个作品示例（从真实问题切入，避免闭门造车）
+    </div>
+  </div>
+  <div class="section" id="roadmap">
+    <div class="section-title">AI 训练师路线</div>
+    <div class="text">
+      Python 与数据处理（pandas / numpy 基础）<br>
+      标注规范与质量评估（一致性与双人复核）<br>
+      Prompt 设计与对比实验（可复现与记录）<br>
+      评估指标与改进建议（A/B 与人工评分）<br>
+      选定任务做完整闭环（数据→推理→评估→迭代）
+    </div>
+  </div>
+  <div class="section" id="contact">
+    <div class="section-title">联系我</div>
+    <div class="social" style="flex-wrap:wrap">
+      <a href="tel:18312611693"><i class="fa fa-phone"></i> 18312611693</a>
+      <button class="contact-btn" data-copy="18312611693" style="color:#fff;font-size:20px;padding:10px 15px;border:1px solid #ff00a0;border-radius:8px;transition:.3s;background:transparent"><i class="fa fa-clipboard"></i> 复制手机号</button>
+      <span style="color:#9bb2c7;align-self:center">微信：18312611693</span>
+      <button class="contact-btn" data-copy="18312611693" style="color:#fff;font-size:20px;padding:10px 15px;border:1px solid #ff00a0;border-radius:8px;transition:.3s;background:transparent"><i class="fa fa-clipboard"></i> 复制微信</button>
+      <a href="https://wpa.qq.com/msgrd?v=3&uin=2935914053&site=qq&menu=yes" target="_blank" rel="noopener"><i class="fa fa-qq"></i> QQ 2935914053</a>
+      <button class="contact-btn" data-copy="2935914053" style="color:#fff;font-size:20px;padding:10px 15px;border:1px solid #ff00a0;border-radius:8px;transition:.3s;background:transparent"><i class="fa fa-clipboard"></i> 复制QQ</button>
+    </div>
+  </div>
+  <div class="footer">© 2026 CYBERPUNK · 何子明</div>
+  <button id="assistant-toggle" style="position:fixed;right:18px;bottom:18px;background:#050210;border:1px solid #00f0ff;color:#00f0ff;border-radius:50px;padding:10px 16px;box-shadow:0 0 12px #00f0ff;z-index:60">AI 助手</button>
+  <div id="assistant-panel" class="section" style="position:fixed;right:18px;bottom:70px;width:360px;max-height:520px;background:rgba(5,2,16,.92);backdrop-filter:blur(6px);border:1px solid #00f0ff;box-shadow:0 0 18px #00f0ff;display:none;border-radius:14px;z-index:60">
+    <div id="assistant" class="section-title" style="margin:16px 0">AI 助手</div>
+    <div class="assistant-messages" id="assistant-messages" style="padding:12px;overflow-y:auto;max-height:360px;display:grid;gap:10px"></div>
+    <form id="assistant-form" class="assistant-input-row" style="display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px;border-top:1px solid rgba(0,240,255,.3)">
+      <input id="assistant-input" type="text" placeholder="输入消息" style="height:40px;border:1px solid #00f0ff;border-radius:10px;padding:0 12px;background:#0c0c1e;color:#e0e0e0">
+      <button type="submit" style="padding:10px 16px;background:#00f0ff;color:#050210;border-radius:10px;border:0">发送</button>
+    </form>
+  </div>
+  <script>
+    const cursorGlow = document.getElementById('cursor-glow');
+    if (cursorGlow) {
+      document.addEventListener('mousemove', (e) => {
+        const x = e.clientX - 80;
+        const y = e.clientY - 80;
+        cursorGlow.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    }
+    const audio = document.getElementById('bg-music');
+    const toggle = document.getElementById('audio-toggle');
+    if (audio && toggle) {
+      toggle.addEventListener('click', () => {
+        if (audio.paused) { audio.play(); toggle.innerHTML = '<i class="fa fa-pause"></i>'; }
+        else { audio.pause(); toggle.innerHTML = '<i class="fa fa-volume-up"></i>'; }
+      });
+    }
+    document.querySelectorAll('.contact-btn').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const text = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.style.boxShadow = '0 0 15px #ff00a0';
+          btn.textContent = '已复制';
+          setTimeout(()=>{ btn.style.boxShadow=''; btn.textContent = btn.textContent.includes('微信') ? '复制微信' : (btn.textContent.includes('QQ') ? '复制QQ' : '复制手机号'); }, 1200);
+        } catch {
+          alert('复制失败，请手动复制：' + text);
+        }
+      });
+    });
+    (function(){
+      const img = document.getElementById('avatar-img');
+      const btn = document.getElementById('avatar-change-btn');
+      const input = document.getElementById('avatar-input');
+      try {
+        const saved = localStorage.getItem('avatarDataURL');
+        if (saved && img) img.src = saved;
+      } catch {}
+      if (btn && input) {
+        btn.addEventListener('click', ()=> input.click());
+        input.addEventListener('change', ()=>{
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (typeof reader.result === 'string') {
+              img.src = reader.result;
+              try { localStorage.setItem('avatarDataURL', reader.result); } catch {}
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    })();
+    (function(){
+      const toggleBtn = document.getElementById('assistant-toggle');
+      const panel = document.getElementById('assistant-panel');
+      const messagesEl = document.getElementById('assistant-messages');
+      const form = document.getElementById('assistant-form');
+      const input = document.getElementById('assistant-input');
+      const CHAT_API_URL = null;
+      function appendMessage(role, content) {
+        const div = document.createElement('div');
+        div.style.border = '1px solid rgba(0,240,255,.3)';
+        div.style.borderRadius = '10px';
+        div.style.padding = '10px 12px';
+        div.style.background = role === 'user' ? 'rgba(0,240,255,.12)' : 'rgba(119,0,255,.12)';
+        div.style.color = '#e0e0e0';
+        div.textContent = content;
+        messagesEl.appendChild(div);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+      async function requestAI(prompt) {
+        if (typeof CHAT_API_URL === 'string' && CHAT_API_URL) {
+          const res = await fetch(CHAT_API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ prompt }) });
+          const data = await res.json();
+          return data.reply || '';
+        }
+        const t = prompt.toLowerCase();
+        if (t.includes('微信') || t.includes('联系') || t.includes('电话')) return '我的联系方式：手机/微信 18312611693；QQ 2935914053。';
+        if (t.includes('ai') && t.includes('训练')) return '我正在规划成为 AI 训练师的路线，包括数据处理、标注规范、Prompt 设计与评估闭环。';
+        if (t.includes('你好') || t.includes('hi') || t.includes('hello')) return '你好，这里是你的 AI 助手。';
+        return '我已收到你的信息：' + prompt;
+      }
+      if (toggleBtn && panel) {
+        toggleBtn.addEventListener('click', ()=>{
+          const show = panel.style.display !== 'block';
+          panel.style.display = show ? 'block' : 'none';
+        });
+      }
+      if (form && input) {
+        form.addEventListener('submit', async (e)=>{
+          e.preventDefault();
+          const text = input.value.trim();
+          if (!text) return;
+          input.value = '';
+          appendMessage('user', text);
+          const reply = await requestAI(text);
+          appendMessage('assistant', reply || '抱歉，我暂时没有可用的回复。');
+        });
+      }
+      appendMessage('assistant', '你好，我是你的 AI 助手。可以在这里和我聊天。');
+    })();
+  </script>
+</body>
+</html>
